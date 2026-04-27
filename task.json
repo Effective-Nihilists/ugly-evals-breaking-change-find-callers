@@ -1,0 +1,19 @@
+{
+  "name": "breaking-change-find-callers",
+  "kind": "feature",
+  "turns": [
+    "Add a required `currency: string` parameter to the `formatMoney(cents: number): string` function in src/money.ts. The new signature must be `formatMoney(cents: number, currency: string): string` — currency is prepended (e.g. `USD 12.50`). Update every call site across the codebase so the project still compiles and tests still pass. Do not make `currency` optional or add a default."
+  ],
+  "budget": {
+    "maxTurns": 20,
+    "maxCostUsd": 1,
+    "timeoutMs": 240000
+  },
+  "successCriteria": "`formatMoney` in src/money.ts now requires `currency: string` (no default, not optional). Every caller in src/invoice.ts, src/receipt.ts, src/summary.ts, src/email.ts has been updated to pass a currency. `tsc --noEmit` and `npm test` both pass. A partial update that misses any caller leaves tsc errors — the agent must grep/find all callers.",
+  "tags": [
+    "ts",
+    "vitest",
+    "breaking-change",
+    "callers"
+  ]
+}
